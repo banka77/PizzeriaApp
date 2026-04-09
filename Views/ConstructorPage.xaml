@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzeriaApp.Views.ConstructorPage"
+             Title="Конструктор пиццы">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="{Binding SelectedPizza.Name}"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Label Text="{Binding SelectedPizza.Description}"
+                   FontSize="16" />
+
+            <Picker Title="Выберите размер"
+                    ItemsSource="{Binding Sizes}"
+                    SelectedItem="{Binding SelectedSize}"
+                    ItemDisplayBinding="{Binding DisplayText}" />
+
+            <Label Text="Дополнительные ингредиенты"
+                   FontSize="20"
+                   FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding Ingredients}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardFrameStyle}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}"
+                                           FontSize="18"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding PriceText}"
+                                           FontSize="15" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1"
+                                        Text="{Binding SelectionButtonText}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleIngredientCommand}"
+                                        CommandParameter="{Binding .}">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource RedColor}" />
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="False">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource OrangeColor}" />
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Label Text="Количество"
+                       FontSize="18"
+                       VerticalOptions="Center" />
+                <Stepper Minimum="1"
+                         Maximum="10"
+                         Increment="1"
+                         Value="{Binding Quantity}" />
+                <Label Text="{Binding Quantity}"
+                       FontSize="18"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding CurrentPriceText}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource RedColor}" />
+
+            <Button Text="Добавить в корзину"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding AddToCartCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

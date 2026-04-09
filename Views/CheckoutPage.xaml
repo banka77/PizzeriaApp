@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzeriaApp.Views.CheckoutPage"
+             Title="Оформление заказа">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Оформление заказа"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Entry Placeholder="Имя клиента"
+                   Text="{Binding CustomerName}" />
+
+            <Entry Placeholder="Телефон"
+                   Keyboard="Telephone"
+                   Text="{Binding CustomerPhone}" />
+
+            <Editor Placeholder="Адрес доставки"
+                    AutoSize="TextChanges"
+                    HeightRequest="100"
+                    Text="{Binding DeliveryAddress}" />
+
+            <Label Text="{Binding TotalAmountText}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource RedColor}" />
+
+            <Button Text="Отправить заказ"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding SubmitOrderCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

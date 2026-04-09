@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzeriaApp.Views.CartPage"
+             Title="Мой заказ">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+        <Label Text="Мой заказ"
+               FontSize="28"
+               FontAttributes="Bold" />
+
+        <Grid Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Items}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardFrameStyle}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Pizza.Name}"
+                                       FontSize="20"
+                                       FontAttributes="Bold" />
+
+                                <Label Text="{Binding Size.Size, StringFormat='Размер: {0}'}"
+                                       FontSize="15" />
+
+                                <Label Text="{Binding IngredientsText}"
+                                       FontSize="15" />
+
+                                <HorizontalStackLayout Spacing="12">
+                                    <Label Text="Количество"
+                                           VerticalOptions="Center" />
+                                    <Stepper Minimum="1"
+                                             Maximum="10"
+                                             Increment="1"
+                                             Value="{Binding Quantity}" />
+                                    <Label Text="{Binding Quantity}"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <Label Text="{Binding TotalPriceText}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource RedColor}" />
+
+                                <Button Text="Удалить"
+                                        BackgroundColor="{StaticResource RedColor}"
+                                        TextColor="White"
+                                        CornerRadius="14"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveItemCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Корзина пуста"
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   IsVisible="{Binding IsEmpty}" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="12" Margin="0,12,0,0">
+            <Label Text="{Binding TotalAmountText}"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Button Text="Оформить заказ"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    IsEnabled="{Binding CanCheckout}"
+                    Command="{Binding CheckoutCommand}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
